@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  button:enabled { cursor: pointer; }
+  :where(button, a, input, select):focus-visible {
+    outline: 3px solid #0e9db8;
+    outline-offset: 3px;
+  }
+}
+
+.lesson-flow, .sim-frame { overflow-wrap: anywhere; }
+.lesson-intro {
+  background-image: linear-gradient(110deg, #14b8a610, transparent 50%, #8b5cf61a);
+}
+.lesson-studio {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  box-shadow: 0 12px 36px -18px #3730a348;
+}
+.dark .lesson-studio { background: #0f172a; border-color: #334155; }
+.studio-bar, .lab-output {
+  color: white;
+  background: radial-gradient(ellipse at 90% 0%, #0f766e96, transparent 62%),
+    linear-gradient(115deg, #312e81, #172554 68%, #123342);
+}
+.studio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  padding: 1rem 1.15rem;
+  border-radius: .95rem .95rem 0 0;
+}
+.lesson-studio > .sim-frame { padding: clamp(.75rem, 2vw, 1.2rem); }
+.lab-workbench {
+  background: linear-gradient(120deg, #eef2ff88, #ecfeff88), white;
+  box-shadow: inset 0 2px 6px #4338ca09;
+}
+.dark .lab-workbench { background: linear-gradient(120deg, #161b38, #081927); }
+.lab-output { border-radius: .85rem; padding: 1.25rem; font-size: .95rem; line-height: 1.6; }
+.lab-shared { background: #fcd34d; color: #172554; }
+.lab-choice, .lab-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.5rem;
+  border-radius: .7rem;
+  font-size: .83rem;
+  font-weight: 600;
+  padding: .5rem .85rem;
+  border: 1px solid #94a3b8;
+}
+.lab-choice:hover { border-color: #818cf8; }
+.lab-choice[aria-pressed=true], .lab-action {
+  background: linear-gradient(112deg, #4f46e5, #4338ca);
+  border-color: #6366f1;
+  color: white;
+  box-shadow: 0 4px 10px #4338ca26;
+}
+.lab-output .lab-action { background: #5eead4; color: #102040; border-color: transparent; }
+.sim-frame :where(input, select, fieldset, button) { min-width: 0; max-width: 100%; }
+.sim-frame button { min-height: 2.25rem; }
+.sim-frame [aria-current=step] { background: #14b8a61a; border-color: #14b8a6; }
+.sim-frame :is(.bg-cyan-600,.bg-emerald-600).text-white { background-color: #0e7490; }
+.sim-frame .bg-emerald-600.text-white { background-color: #047857; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-reveal { animation: lab-arrive .3s ease-out both; }
+  .sim-frame [aria-current=step] { animation: lab-arrive .28s ease-out; }
+  .lab-tile, .sim-frame button, .lab-choice { transition: transform .18s, box-shadow .18s, background-color .18s; }
+  .lab-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px #4338ca55; }
+  .sim-frame button:enabled:active, .lab-choice:active { transform: scale(.97); }
+}
+@keyframes lab-arrive {
+  from { opacity: .45; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --rvl-grid-color: rgba(15, 23, 42, 0.05);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --rvl-grid-color: rgba(148, 163, 184, 0.07);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f6f8fb;
+  }
+
+  .dark body {
+    background-color: #070b14;
+  }
+
+  code, pre, kbd, samp {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Architectural ambient backdrop */
+.lab-canvas-bg {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.10), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.08), transparent 32%),
+    radial-gradient(var(--rvl-grid-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.dark .lab-canvas-bg {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.10), transparent 34%),
+    radial-gradient(var(--rvl-grid-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Elevated studio card surface */
+.lab-surface {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -14px rgba(15, 23, 42, 0.08);
+}
+
+.dark .lab-surface {
+  background-color: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Custom crisp scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(71, 85, 105, 0.6);
+}
+
+/* Keep the navigation within the viewport on short laptop displays. */
+@media (max-height: 710px) {
+  .app-sidebar nav { padding-block: .5rem; }
+  .app-sidebar nav a { padding-block: .375rem; }
+  .app-sidebar nav > div { margin-block: .5rem; }
+}
+@media (max-height: 610px) {
+  .sidebar-progress { display: none; }
+}
+@media (max-height: 510px) {
+  .app-sidebar nav a { padding-block: .2rem; }
+}
+.lesson-flow summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
+.lesson-flow summary:focus-visible { outline: 2px solid #0891b2; outline-offset: 4px; }
+.lesson-flow section[id] { scroll-margin-top: 5rem; }
+.lesson-flow :where(p, li) { line-height: 1.6; }
